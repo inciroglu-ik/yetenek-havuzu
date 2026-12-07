@@ -372,8 +372,10 @@ function turAktif() { return viewDonem === YENI_TUR.baz; }
 
 // YETKİ DEVRİ (10.11.2026): işten ayrılan değerlendiricinin kapsamını başka bir değerlendirici devralır.
 // alan: yetkiyi alan kişinin hesap adı · devreden: personel listesinde "Müdürlük"/"Direktör" sütununda geçen ad.
+// Devreden kendi kapsamını KORUR (yalnız alan kişiye eklenir) — geçiş döneminde ikisi birlikte görebilir.
 const YETKI_DEVRI = [
-  { alan: "MEHMET TİRYAKİ", devreden: "ABDURRAHMAN ÇAĞATAY DAĞDELEN" }   // Peugeot ekibi (Citroen zaten kendisinde)
+  { alan: "MEHMET TİRYAKİ", devreden: "ABDURRAHMAN ÇAĞATAY DAĞDELEN" },  // Peugeot ekibi (Citroen zaten kendisinde)
+  { alan: "FURKAN CANBAZOĞLU", devreden: "GÖKHAN BOZKURT" }             // 07.12.2026: O&J servis müdürlüğüne atanacak; geçişte Gökhan Bozkurt ile birlikte
 ];
 // Kişinin GÜNCEL değerlendirme kayıtlarını sil (ör. deneme kayıtları). Kişi personel listesinde kalır ve
 // "Bekliyor" görünür — müdürü hiç başlamamış gibi. İlk değerlendirme arşivi korunur.
